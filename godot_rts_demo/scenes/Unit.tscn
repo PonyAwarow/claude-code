@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://unit_scene"]
+
+[ext_resource type="Script" path="res://scripts/Unit.gd" id="1_unit_script"]
+
+[sub_resource type="CircleShape2D" id="1_circle_shape"]
+radius = 12.0
+
+[node name="Unit" type="CharacterBody2D"]
+script = ExtResource("1_unit_script")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.6, 0.75, 1, 1)
+polygon = PackedVector2Array(0, -12, 10, 8, -10, 8)
+
+[node name="SelectionRing" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0.3, 1, 0.4, 1)
+closed = true
+points = PackedVector2Array(0, -16, 11, -11, 16, 0, 11, 11, 0, 16, -11, 11, -16, 0, -11, -11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1_circle_shape")
