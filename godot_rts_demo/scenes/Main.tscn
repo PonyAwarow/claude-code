@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main_script"]
+[ext_resource type="Script" path="res://scripts/CameraController.gd" id="2_camera_script"]
+[ext_resource type="PackedScene" path="res://scenes/Unit.tscn" id="3_unit_scene"]
+[ext_resource type="Script" path="res://scripts/SelectionBox.gd" id="4_selection_box"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main_script")
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+color = Color(0.13, 0.18, 0.13, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 0)
+current = true
+script = ExtResource("2_camera_script")
+
+[node name="Units" type="Node2D" parent="."]
+
+[node name="UnitA" parent="Units" instance=ExtResource("3_unit_scene")]
+position = Vector2(-120, -40)
+
+[node name="UnitB" parent="Units" instance=ExtResource("3_unit_scene")]
+position = Vector2(-70, 45)
+
+[node name="UnitC" parent="Units" instance=ExtResource("3_unit_scene")]
+position = Vector2(10, -10)
+
+[node name="UnitD" parent="Units" instance=ExtResource("3_unit_scene")]
+position = Vector2(85, 75)
+
+[node name="UnitE" parent="Units" instance=ExtResource("3_unit_scene")]
+position = Vector2(150, -30)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="SelectionBox" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_selection_box")
